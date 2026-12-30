@@ -51,6 +51,14 @@ import { autoCompactStatusHtml, setAutoCompactSettings } from "../usecases/auto-
 import { handleForkCommand } from "../usecases/fork-command.js";
 import { handleRewindCommand } from "../usecases/rewind-command.js";
 import { confirmPendingCronJob, handleCronCommand } from "../usecases/cron-command.js";
+import {
+  handleAccountsCommand,
+  handleDeleteAccountCommand,
+  handleLoginCodeCommand,
+  handleLoginCommand,
+  handleLogoutCommand,
+  handleSwitchAccountCommand,
+} from "../usecases/account-command.js";
 import { escapeHtml } from "../telegram.js";
 import type { ChatId, TelegramMessage } from "../types.js";
 
@@ -628,6 +636,13 @@ command("/cancel", "/kill", "/stop")(async ({ context, chatId }) => {
   const result = cancelChatTasks(context, chatId);
   await reply(context, chatId, formatCancelFeedback(result), createMainKeyboard(settingsFor(context, chatId)));
 });
+
+command("/accounts", "/account")(async ({ context, chatId }) => handleAccountsCommand(context, chatId));
+command("/login")(async ({ context, chatId }) => handleLoginCommand(context, chatId));
+command("/logincode")(async ({ context, chatId, args, message }) => handleLoginCodeCommand(context, chatId, message.message_id, args));
+command("/switchacc")(async ({ context, chatId, args }) => handleSwitchAccountCommand(context, chatId, args));
+command("/delacc")(async ({ context, chatId, args }) => handleDeleteAccountCommand(context, chatId, args));
+command("/logout")(async ({ context, chatId }) => handleLogoutCommand(context, chatId));
 
 command("/learn")(async ({ context, chatId, args }) => {
   const promptText = args.length > 0

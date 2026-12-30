@@ -98,6 +98,8 @@ const BOT_COMMANDS: Array<{ command: string; description: string }> = [
   { command: "tokens", description: "Show token usage and turns" },
   { command: "quota", description: "Alias for /usage" },
   { command: "status", description: "Show current job status" },
+  { command: "accounts", description: "List/switch saved Google accounts" },
+  { command: "login", description: "Sign in with another Google account" },
   { command: "cancel", description: "Cancel the active or queued job" },
   { command: "model", description: "Show or choose the model" },
   { command: "orchestrator", description: "Configure Orchestrator planner & executor" },

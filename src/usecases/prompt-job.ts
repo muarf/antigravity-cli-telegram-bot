@@ -225,8 +225,14 @@ export async function runPromptJob(context: AppContext, job: QueueJob, isCancell
       try {
         await context.telegram.editMessageText(job.chatId, progressMessage.message_id, content, undefined, "HTML");
       } catch (err) {
-        if (err instanceof Error && (err.message.includes("429") || err.message.includes("Too Many Requests") || err.message.includes("Bad Request"))) {
-          disableProgressEdits = true;
+        if (err instanceof Error) {
+          if (err.message.includes("429") || err.message.includes("Too Many Requests")) {
+            // Back off temporarily instead of permanently freezing the progress bubble.
+            lastProgressAt = Date.now() + 10000;
+          } else if (err.message.includes("message to edit not found") || err.message.includes("MESSAGE_ID_INVALID")) {
+            disableProgressEdits = true;
+          }
+          // Ignore transient "message is not modified" or other non-fatal edit errors.
         }
       } finally {
         isEditing = false;

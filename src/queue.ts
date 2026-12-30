@@ -150,6 +150,11 @@ export class JobQueue {
     return { removed: before - this.pending.length, activeCancelled };
   }
 
+  /** Number of jobs currently running across all chats/topics. */
+  public activeCount(): number {
+    return this.activeJobs.size;
+  }
+
   public pendingForChat(chatId: ChatId): QueueJob[] {
     const key = String(chatId);
     return this.pending.filter((job) => jobKey(job) === key);

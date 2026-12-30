@@ -12,6 +12,8 @@ export const ORIGINAL_COMMANDS: string[] = [
   "/learn", "/compact", "/autocompact", "/agy-confirm", "/workspace", "/stt", "/tts", "/diff", "/title", "/rename",
   "/autotopic", "/auto_topic", "/autotopicrename",
   "/btw", "/fork", "/branch", "/rewind", "/undo", "/cron",
+  // Local additions: Google account management
+  "/accounts", "/account", "/login", "/logincode", "/switchacc", "/delacc", "/logout",
 ];
 
 export const EXPECTED_REGISTRY: string[] = [...new Set(ORIGINAL_COMMANDS)].sort();
